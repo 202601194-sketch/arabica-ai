@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabica-ai"
+version = "1.9.4"
+description = "Multilingual Arabic-English NLP Intelligence Platform"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.7.0",
+    "scikit-learn>=1.5.0",
+    "numpy>=1.26.0",
+    "streamlit>=1.38.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+hf = [
+    "transformers>=4.44.0",
+    "torch>=2.3.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
